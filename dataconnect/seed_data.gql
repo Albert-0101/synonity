@@ -1,0 +1,70 @@
+mutation CreateSeedData @transaction {
+  user_insertMany(data: [
+    {
+      id: "721a7337-3333-4333-a333-333333333333",
+      username: "alex_quiz",
+      email: "alex@example.com",
+      totalPoints: 150,
+      currentStreak: 5
+    },
+    {
+      id: "721a7337-4444-4444-b444-444444444444",
+      username: "bella_trivia",
+      email: "bella@example.com",
+      totalPoints: 200,
+      currentStreak: 2
+    }
+  ])
+  pack_insertMany(data: [
+    {
+      id: "99999999-1111-1111-a111-111111111111",
+      title: "History 101",
+      description: "Basic world history questions.",
+      creator: {id: "721a7337-3333-4333-a333-333333333333"},
+      category: "Education"
+    },
+    {
+      id: "99999999-2222-2222-b222-222222222222",
+      title: "Pop Culture",
+      description: "Movies and music trivia.",
+      creator: {id: "721a7337-4444-4444-b444-444444444444"},
+      category: "Entertainment"
+    }
+  ])
+  question_insertMany(data: [
+    {
+      id: "55555555-1111-1111-a111-111111111111",
+      pack: {id: "99999999-1111-1111-a111-111111111111"},
+      prompt: "Who was the first President of the USA?",
+      correctAnswer: "George Washington",
+      options: "['George Washington', 'Thomas Jefferson', 'John Adams']",
+      difficultyLevel: 1
+    },
+    {
+      id: "55555555-2222-2222-b222-222222222222",
+      pack: {id: "99999999-2222-2222-b222-222222222222"},
+      prompt: "Who directed Inception?",
+      correctAnswer: "Christopher Nolan",
+      options: "['Steven Spielberg', 'Christopher Nolan', 'Quentin Tarantino']",
+      difficultyLevel: 2
+    }
+  ])
+  attempt_insertMany(data: [
+    {
+      user: {id: "721a7337-3333-4333-a333-333333333333"},
+      pack: {id: "99999999-1111-1111-a111-111111111111"},
+      score: 100,
+      completedAt: "2023-10-27T10:00:00Z",
+      timeTakenSeconds: 45
+    }
+  ])
+  userProgress_insertMany(data: [
+    {
+      user: {id: "721a7337-3333-4333-a333-333333333333"},
+      pack: {id: "99999999-1111-1111-a111-111111111111"},
+      lastAttemptDate: "2023-10-27T10:00:00Z",
+      masteryScore: 0.95,
+      questionsCorrectCount: 10
+    }
+  ])
+}
